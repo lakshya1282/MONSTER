@@ -1,13 +1,18 @@
 import React from "react";
 
-const Overlay = ({ products, activeIndex, onPrev, onNext }) => {
+const Overlay = ({ products, activeIndex, onPrev, onNext, setView }) => {
     const activeProduct = products[activeIndex];
 
     return (
         <div className="absolute inset-0 w-full h-full pointer-events-none flex flex-col justify-between z-10">
             {/* Top Navigation */}
             <nav className="w-full p-6 flex justify-between items-center text-white pointer-events-auto z-20">
-                <img src="/logo.png" alt="Monster Energy" className="h-26 md:h-30 object-contain" />
+                <img
+                    src="/logo.png"
+                    alt="Monster Energy"
+                    className="h-26 md:h-30 object-contain cursor-pointer transition-transform hover:scale-105"
+                    onClick={() => setView("home")}
+                />
                 <div className="hidden md:flex gap-6 font-medium uppercase tracking-widest text-xs">
                     <a href="#" className="hover:opacity-70 transition-opacity" style={{ color: activeProduct.color }}>Products</a>
                     <a href="#" className="hover:opacity-70 transition-opacity" style={{ color: activeProduct.color }}>Athletes</a>
@@ -39,8 +44,9 @@ const Overlay = ({ products, activeIndex, onPrev, onNext }) => {
                     <button
                         className="mt-2 px-6 py-2 text-black font-semibold uppercase tracking-wider text-sm hover:opacity-80 transition-all duration-500 skew-x-[-10deg]"
                         style={{ backgroundColor: activeProduct.color }}
+                        onClick={() => setView(activeProduct.type)}
                     >
-                        <span className="skew-x-[10deg] inline-block">Buy Now</span>
+                        <span className="skew-x-[10deg] inline-block">Explore Beast</span>
                     </button>
                 </div>
 
@@ -63,7 +69,7 @@ const Overlay = ({ products, activeIndex, onPrev, onNext }) => {
                         <li
                             key={product.id}
                             className={`transition-all duration-500 ease-in-out cursor-pointer group`}
-                            onClick={() => { /* Optional: Click to select */ }}
+                            onClick={() => setView(product.type)}
                         >
                             <div
                                 className={`flex items-baseline gap-4 transition-all duration-500 ${index === activeIndex ? "pl-3 border-l-2" : ""}`}

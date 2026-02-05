@@ -3,7 +3,7 @@ import VideoBackground from "./VideoBackground";
 import Overlay from "./Overlay";
 import { products } from "../data/products";
 
-const Hero = () => {
+const Hero = ({ setView }) => {
     const [activeIndex, setActiveIndex] = useState(0);
     const [direction, setDirection] = useState(1); // 1 = right, -1 = left
 
@@ -28,6 +28,7 @@ const Hero = () => {
                 activeIndex={activeIndex}
                 onPrev={handlePrev}
                 onNext={handleNext}
+                setView={setView}
             />
         </div>
     );
